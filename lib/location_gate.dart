@@ -17,7 +17,7 @@ Future<LocationPermission> checkAndRequestLocationPermission() async {
   return permission;
 }
 
-Future<void> determinePositionAndSave() async {
+Future<bool> determinePositionAndSave() async {
   const LocationSettings locationSettings = LocationSettings(
     accuracy: LocationAccuracy.low,
     distanceFilter: 100,
@@ -39,6 +39,7 @@ Future<void> determinePositionAndSave() async {
   UserProfile userProfile = await UserProfile.getCurrentOrCreate();
   userProfile.position = GeoPoint(position.latitude, position.longitude);
   await userProfile.save();
+  return true;
 }
 
 class LocationGate extends StatefulWidget {
@@ -121,6 +122,9 @@ class _LocationGateState extends State<LocationGate> {
           builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
             if (snapshot.hasError) {
               return Text(snapshot.error.toString());
+            }
+            if (!snapshot.hasData) {
+              return const Text('waiting for position');
             }
             return const Home();
           },
