@@ -32,7 +32,7 @@ class UserProfile {
   String? description;
 
   @GeoPointConverter()
-  GeoPoint? lastKnownPosition;
+  GeoPoint? position;
   bool? onboardingDone;
 
   UserProfile({
@@ -42,7 +42,7 @@ class UserProfile {
     this.custodies,
     this.profilePicturePaths,
     this.description,
-    this.lastKnownPosition,
+    this.position,
     this.onboardingDone,
   });
 

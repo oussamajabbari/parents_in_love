@@ -19,8 +19,8 @@ UserProfile _$UserProfileFromJson(Map<String, dynamic> json) => UserProfile(
       ?.map((e) => e as String)
       .toList(),
   description: json['description'] as String?,
-  lastKnownPosition: _$JsonConverterFromJson<GeoPoint, GeoPoint>(
-    json['lastKnownPosition'],
+  position: _$JsonConverterFromJson<GeoPoint, GeoPoint>(
+    json['position'],
     const GeoPointConverter().fromJson,
   ),
   onboardingDone: json['onboardingDone'] as bool?,
@@ -34,8 +34,8 @@ Map<String, dynamic> _$UserProfileToJson(UserProfile instance) =>
       'custodies': instance.custodies?.toJson(),
       'profilePicturePaths': instance.profilePicturePaths,
       'description': instance.description,
-      'lastKnownPosition': _$JsonConverterToJson<GeoPoint, GeoPoint>(
-        instance.lastKnownPosition,
+      'position': _$JsonConverterToJson<GeoPoint, GeoPoint>(
+        instance.position,
         const GeoPointConverter().toJson,
       ),
       'onboardingDone': instance.onboardingDone,

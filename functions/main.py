@@ -3,13 +3,13 @@
 # Deploy with `firebase deploy`
 
 from firebase_functions.options import set_global_options
+
 # The Cloud Functions for Firebase SDK to create Cloud Functions and set up triggers.
 from firebase_functions import firestore_fn, https_fn
 
 # The Firebase Admin SDK to access Cloud Firestore.
 from firebase_admin import initialize_app, firestore
 import google.cloud.firestore
-
 
 # For cost control, you can set the maximum number of containers that can be
 # running at the same time. This helps mitigate the impact of unexpected
@@ -22,9 +22,9 @@ set_global_options(max_instances=10)
 app = initialize_app()
 
 
-@https_fn.on_request()
-def on_request_example(req: https_fn.Request) -> https_fn.Response:
-    return https_fn.Response("Hello world!")
+@https_fn.on_call()
+def on_request_example(req: https_fn.CallableRequest) -> str:
+    return "Hello world!"
 
 
 @https_fn.on_request()
@@ -46,7 +46,9 @@ def addmessage(req: https_fn.Request) -> https_fn.Response:
 
 
 @firestore_fn.on_document_created(document="messages/{pushId}")
-def makeuppercase(event: firestore_fn.Event[firestore_fn.DocumentSnapshot | None]) -> None:
+def makeuppercase(
+    event: firestore_fn.Event[firestore_fn.DocumentSnapshot | None],
+) -> None:
     """Listens for new documents to be added to /messages. If the document has
     an "original" field, creates an "uppercase" field containg the contents of
     "original" in upper case."""

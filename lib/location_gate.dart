@@ -37,10 +37,7 @@ Future<void> determinePositionAndSave() async {
   }
 
   UserProfile userProfile = await UserProfile.getCurrentOrCreate();
-  userProfile.lastKnownPosition = GeoPoint(
-    position.latitude,
-    position.longitude,
-  );
+  userProfile.position = GeoPoint(position.latitude, position.longitude);
   await userProfile.save();
 }
 

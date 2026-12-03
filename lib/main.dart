@@ -1,3 +1,4 @@
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:firebase_ui_localizations/firebase_ui_localizations.dart';
@@ -16,12 +17,11 @@ Future<void> main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   if (!kReleaseMode) {
     const String devMachineIP = '192.168.1.108';
-    //const String devMachineIP = 'localhost';
-    //const String devMachineIP = '10.92.10.211';
 
     await FirebaseAuth.instance.useAuthEmulator(devMachineIP, 9099);
     FirebaseFirestore.instance.useFirestoreEmulator(devMachineIP, 8080);
     await FirebaseStorage.instance.useStorageEmulator(devMachineIP, 9199);
+    FirebaseFunctions.instance.useFunctionsEmulator(devMachineIP, 5001);
   }
   runApp(const MyApp());
 }
