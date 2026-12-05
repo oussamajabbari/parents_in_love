@@ -10,10 +10,16 @@ class Home extends StatefulWidget {
   State<Home> createState() => _HomeState();
 }
 
+Future<bool> toto() async {
+  return true;
+}
+
 class _HomeState extends State<Home> {
-  final _getProfiles = FirebaseFunctions.instance
-      .httpsCallable('get_profiles')
-      .call();
+  // final _getProfiles = FirebaseFunctions.instance
+  //     .httpsCallable('get_profiles')
+  //     .call();
+
+  final _toto = toto();
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +28,7 @@ class _HomeState extends State<Home> {
         const Text('Home'),
 
         FutureBuilder(
-          future: _getProfiles,
+          future: _toto,
           builder: (BuildContext context, AsyncSnapshot snapshot) {
             // if (snapshot.hasError) {
             //   return Text(snapshot.error.toString());
@@ -35,7 +41,13 @@ class _HomeState extends State<Home> {
               children: [
                 //Text(profiles[0]),
                 ElevatedButton(
-                  onPressed: () => log('YAGADOUIIIIILLEEEE !!!'),
+                  onPressed: () async {
+                    final getProfiles = await FirebaseFunctions.instance
+                        .httpsCallable('get_profiles')
+                        .call();
+                    log(getProfiles.toString());
+                    log('YAGADOUIIIIILLEEEE !!!');
+                  },
                   child: const Text('msiaou'),
                 ),
               ],

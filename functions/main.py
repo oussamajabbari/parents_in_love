@@ -25,14 +25,26 @@ set_global_options(max_instances=10)
 
 app = initialize_app()
 
+import debugpy
+
+# 5678 is the default attach port in the VS Code debug configurations. Unless a host and port are specified, host defaults to 127.0.0.1
+debugpy.listen(5678)
+print("Waiting for debugger attaach")
+
 
 @https_fn.on_call()
 def get_profiles(req: https_fn.CallableRequest) -> list[str]:
 
-    firestore_client: google.cloud.firestore.Client = firestore.client()
+    debugpy.wait_for_client()
+    debugpy.breakpoint()
+    print("break on this line")
 
-    users_profiles = firestore_client.collection("users_profiles").stream()
+    return ["dflkgjdflkjgl"]
 
-    logger.info(f"AAAAAAAAAAAAAAAAAAAAAAAA: {users_profiles}")
+    # firestore_client: google.cloud.firestore.Client = firestore.client()
 
-    return [p.to_dict() for p in users_profiles]
+    # users_profiles = firestore_client.collection("users_profiles").stream()
+
+    # logger.info(f"AAAAAAAAAAAAAAAAAAAAAAAA: {users_profiles}")
+
+    # return [p.to_dict() for p in users_profiles]
