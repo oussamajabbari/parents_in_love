@@ -1,0 +1,3 @@
+- icon size too big
+- tester mode sans connexion
+- storage rules

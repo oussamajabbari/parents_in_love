@@ -27,6 +27,7 @@ Future<bool> determinePositionAndSave() async {
   late final Position position;
 
   if (lastKnownPosition != null) {
+    print('lastKnownPosition !!!!!!!!!!!!!!!!!!!!!!!! : $lastKnownPosition');
     position = await Geolocator.getCurrentPosition(
       locationSettings: locationSettings,
     ).timeout(const Duration(seconds: 2), onTimeout: () => lastKnownPosition);
@@ -124,7 +125,7 @@ class _LocationGateState extends State<LocationGate> {
               return Text(snapshot.error.toString());
             }
             if (!snapshot.hasData) {
-              return Container();
+              return const Text('Recherche de votre position...');
             }
             return const Home();
           },

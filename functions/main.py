@@ -11,6 +11,10 @@ from firebase_functions import firestore_fn, https_fn
 from firebase_admin import initialize_app, firestore
 import google.cloud.firestore
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 # For cost control, you can set the maximum number of containers that can be
 # running at the same time. This helps mitigate the impact of unexpected
 # traffic spikes by instead downgrading performance. This limit is a per-function
@@ -23,10 +27,12 @@ app = initialize_app()
 
 
 @https_fn.on_call()
-def on_request_example(req: https_fn.CallableRequest) -> str:
-    return "Hello world!"
-
-
-@https_fn.on_call()
 def get_profiles(req: https_fn.CallableRequest) -> list[str]:
-    return ["Hello world!"]
+
+    firestore_client: google.cloud.firestore.Client = firestore.client()
+
+    users_profiles = firestore_client.collection("users_profiles").stream()
+
+    logger.info(f"AAAAAAAAAAAAAAAAAAAAAAAA: {users_profiles}")
+
+    return [p.to_dict() for p in users_profiles]

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
 
@@ -22,14 +24,22 @@ class _HomeState extends State<Home> {
         FutureBuilder(
           future: _getProfiles,
           builder: (BuildContext context, AsyncSnapshot snapshot) {
-            if (snapshot.hasError) {
-              return Text(snapshot.error.toString());
-            }
-            if (!snapshot.hasData) {
-              return const Text('loading from function...');
-            }
-            final List<String> profiles = snapshot.data!.data.cast<String>();
-            return Text(profiles[0]);
+            // if (snapshot.hasError) {
+            //   return Text(snapshot.error.toString());
+            // }
+            // if (!snapshot.hasData) {
+            //   return const Text('loading from function...');
+            // }
+            //final List<String> profiles = snapshot.data!.data.cast<String>();
+            return Column(
+              children: [
+                //Text(profiles[0]),
+                ElevatedButton(
+                  onPressed: () => log('YAGADOUIIIIILLEEEE !!!'),
+                  child: const Text('msiaou'),
+                ),
+              ],
+            );
           },
         ),
       ],
