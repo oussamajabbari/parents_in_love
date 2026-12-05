@@ -83,9 +83,9 @@ class _OnboardingGateState extends State<OnboardingGate> {
             AsyncSnapshot<DocumentSnapshot<UserProfile>> snapshot,
           ) {
             if (snapshot.hasError) {
-              return const Text('Auth stream error !');
+              return Text(snapshot.error.toString()); // TODO
             } else if (!snapshot.hasData) {
-              return const Text('Waiting for user doc');
+              return Container();
             }
 
             final UserProfile currentUser =

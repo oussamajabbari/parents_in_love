@@ -124,7 +124,7 @@ class _LocationGateState extends State<LocationGate> {
               return Text(snapshot.error.toString());
             }
             if (!snapshot.hasData) {
-              return const Text('waiting for position');
+              return Container();
             }
             return const Home();
           },
